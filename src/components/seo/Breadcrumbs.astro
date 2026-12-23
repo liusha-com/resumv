@@ -1,4 +1,14 @@
 ---
+interface Props { items: {name: string; url?: string}[] }
 const {items} = Astro.props;
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{name: 'Home', url: '/'}, ...items].map(({name, url}, i) => ({
+    '@type': 'ListItem', position: i + 1, name,
+    item: new URL(url ?? Astro.url.pathname, Astro.site).href,
+  })),
+};
 ---
-<nav class="seo-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a>{items.map((item:any)=><><span aria-hidden="true">/</span>{item.url?<a href={item.url}>{item.name}</a>:<span aria-current="page">{item.name}</span>}</>)}</nav>
+<nav class="seo-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a>{items.map((item)=><><span aria-hidden="true">/</span>{item.url?<a href={item.url}>{item.name}</a>:<span aria-current="page">{item.name}</span>}</>)}</nav>
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbs).replace(/</g,'\\u003c')}/>

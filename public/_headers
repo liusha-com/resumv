@@ -1,2 +1,18 @@
 /downloads/*
   X-Robots-Tag: noindex
+
+/builder/*
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer
+
+/cv/*
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer
+
+/documents/*
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer
+
+/cover-letter/*
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer

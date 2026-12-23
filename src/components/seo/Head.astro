@@ -1,21 +1,33 @@
 ---
-const {title, description, noindex=false, schema=[]} = Astro.props;
+const {title, description, image, noindex=false, schema=[]} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site || 'https://resumv.com');
 const organization = {'@type':'Organization','@id':'https://resumv.com/#organization',name:'Resumv',url:'https://resumv.com/',sameAs:['https://github.com/liusha-com/resumv']};
-const structured = {'@context':'https://schema.org','@graph':[organization, ...schema]};
+const pageTitle = title + ' | Resumv';
+const website = {
+  '@type': 'WebSite', '@id': 'https://resumv.com/#website',
+  name: 'Resumv', url: 'https://resumv.com/', inLanguage: 'en',
+  publisher: {'@id': organization['@id']},
+};
+const structured = {'@context':'https://schema.org','@graph':[organization, website, ...schema]};
 ---
-<title>{title} | resumv</title>
+<title>{pageTitle}</title>
 <meta name="description" content={description}/>
 <link rel="canonical" href={canonical}/>
-<meta name="robots" content={noindex?'noindex, follow':'index, follow'}/>
+<meta name="robots" content={noindex?'noindex, follow':'index, follow, max-image-preview:large'}/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content={`${title} | resumv`}/>
+<meta property="og:title" content={pageTitle}/>
 <meta property="og:description" content={description}/>
 <meta property="og:url" content={canonical}/>
 <meta property="og:site_name" content="Resumv"/>
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content={`${title} | resumv`}/>
+{image && <>
+  <meta property="og:image" content={image}/>
+  <meta property="og:image:alt" content={title}/>
+  <meta name="twitter:image" content={image}/>
+</>}
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'}/>
+<meta name="twitter:title" content={pageTitle}/>
 <meta name="twitter:description" content={description}/>
+{import.meta.env.PROD && !noindex && <>
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-K9BQT3MPCN"></script>
 <script is:inline>
     window.dataLayer = window.dataLayer || [];
@@ -23,5 +35,5 @@ const structured = {'@context':'https://schema.org','@graph':[organization, ...s
     gtag('js', new Date());
     gtag('config', 'G-K9BQT3MPCN');
   </script>
-</>
-<script type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g,'\\u003c')}/>
+</>}
+{!noindex && <script type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g,'\\u003c')}/>}

@@ -7,11 +7,11 @@ import GitHubLink from '../components/GitHubLink';
 import ProjectFooter from '../components/ProjectFooter';
 import Head from '../components/seo/Head.astro';
 import '../styles/seo.css';
-const {title = 'Resume templates, examples & tools for your next move', active = 'Home', description = 'Build and download your resume for free. Explore editable templates, complete job-specific examples, and practical resume advice. No account required.', noindex = false, schema = []} = Astro.props;
+const {title = 'Resume templates, examples & tools for your next move', active = 'Home', description = 'Build and download your resume for free. Explore editable templates, complete job-specific examples, and practical resume advice. No account required.', noindex = false, image, schema = []} = Astro.props;
 const items = [['Home','/','home'],['Resume builder','/builder/','file'],['Resume templates','/templates/','grid'],['Cover letters','/cover-letter/','mail'],['Resume checker','/checker/','check'],['Career advice','/advice/','spark']];
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffffff"/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><Head title={title} description={description} noindex={noindex} schema={schema}/></head>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffffff"/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><Head title={title} description={description} noindex={noindex} schema={schema} image={image}/></head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="header"><a class="brand" href="/" aria-label="Resumv home"><span class="brand-mark">r</span>resumv<span class="brand-dot">.</span></a><div class="header-actions"><GitHubLink client:load/><a class="my-docs" href="/documents/">My documents</a><a class="button primary small" href="/builder/">Create my resume <span>+</span></a><button class="menu-toggle icon-button" aria-label="Toggle navigation" aria-expanded="false"><Icon name="menu"/></button></div></header>

@@ -1,10 +1,10 @@
 [
   {
     "slug": "skills-to-put-on-resume",
-    "title": "Skills to put on a resume: choose, prove, and organize them",
+    "title": "Skills to Put on a Resume With Examples by Role",
     "category": "Resume advice",
     "read": "5 min read",
-    "intro": "Choose skills that match the job and that you can demonstrate. A useful skills section is a short, relevant index to evidence elsewhere in your resume, not a collection of attractive keywords.",
+    "intro": "Choose skills you can demonstrate. See how to connect a skill to a project or task, then group related skills so a hiring manager can find them.",
     "sections": [
       [
         "Start with the work the employer needs",
@@ -57,11 +57,15 @@
   },
   {
     "slug": "resume-length",
-    "title": "How many pages should a resume be? A practical decision guide",
+    "title": "How Many Pages Should a Resume Be? One vs. Two",
     "category": "Resume advice",
     "read": "5 min read",
-    "intro": "Use the shortest resume that presents the evidence relevant to the job clearly. One page often suits early-career applicants; two pages can be appropriate when additional relevant experience earns the space. Follow employer instructions first.",
+    "intro": "One page usually works for students and recent graduates. Use two when relevant experience needs the space. Follow any page limit in the job posting.",
     "sections": [
+      [
+        "One page or two? Three examples",
+        "Student nurse — Start with one page for education, supervised placements and relevant skills. Cut repeated course descriptions before cutting clinical experience.\n\nEngineering lead — A second page can show earlier systems work if the job requires both technical depth and leadership. Keep the strongest recent result on page one.\n\nA resume with three lines on page two — First remove repeated duties. For example, replace “Responsible for scheduling meetings and responsible for preparing agendas” with “Scheduled team meetings and prepared agendas.” Recheck the PDF at normal zoom."
+      ],
       [
         "Does a resume have to be one page?",
         "No universal one-page rule fits every application. A short work history or a focused internship application may fit comfortably on one page. An experienced applicant with several relevant roles may need a second page. The decision is about useful evidence and readability, not a target word count. A second page that repeats duties or lists unrelated history is less helpful than one that adds relevant projects or achievements."
@@ -79,7 +83,7 @@
         "In US academic applications, a CV may include research, publications, teaching, presentations, and other scholarly work, so it can be longer than a job resume. Elsewhere, CV may mean the same short application document as resume. Read the institution or employer instructions and identify the document they actually need. Do not remove required material just to force an academic CV onto one page."
       ]
     ],
-    "updated": "2026-09-21"
+    "updated": "2026-12-23"
   },
   {
     "slug": "resume-header",
@@ -135,11 +139,15 @@
   },
   {
     "slug": "how-to-update-your-resume",
-    "title": "How to update your resume for a new application",
+    "title": "How to Update Your Resume in 5 Steps With Examples",
     "category": "Resume advice",
     "read": "5 min read",
-    "intro": "Start with the target job, then update your contact details, recent experience, relevant skills, and strongest evidence. An updated resume should reflect what you can do now and the role you are applying for.",
+    "intro": "Compare your resume with the new job posting. Update contact details, add recent results, trim older duties, check dates and review the exported file.",
     "sections": [
+      [
+        "A five-step resume update checklist",
+        "1. Verify your email, phone and portfolio links.\n2. Pick a requirement from the posting and add a recent example that demonstrates it.\n3. Remove a repeated duty or replace it with a specific contribution.\n4. Check the dates for each role and promotion against your records.\n5. Save a separate copy and open the exported file to catch page breaks and missing links.\n\nBefore — “Responsible for reports.”\nAfter — “Combined weekly inventory reports from three stores so managers could review stock shortages in one place.”\n\nThis fictional update shows the task, scope and user of the work. Without a verified store count, write “Combined weekly inventory reports for regional managers.”"
+      ],
       [
         "Make a factual inventory first",
         "Collect accurate titles, employment dates, recent projects, training, and outcomes. Check numbers against records you are allowed to use. Note changes in responsibility since your last version. If you cannot verify a percentage or revenue claim, describe the work and observable result without adding an invented measurement."
@@ -157,7 +165,7 @@
         "Keep a master record of your experience and create a focused version for each application. Duplicate a saved document before major changes. Resumv stores work in this browser, so export a JSON backup as well as the submission file. Review the actual PDF pages, not only the editing form, before sending."
       ]
     ],
-    "updated": "2026-09-21"
+    "updated": "2026-12-23"
   },
   {
     "slug": "resume-font",
@@ -265,10 +273,10 @@
   },
   {
     "slug": "how-far-back-should-a-resume-go",
-    "title": "How far back should a resume go? Choose relevant history",
+    "title": "How Far Back Should a Resume Go? Work History Guide",
     "category": "Resume advice",
     "read": "4 min read",
-    "intro": "Let relevance and application instructions guide how much work history you include. Recent experience usually deserves the most detail, while older roles can be summarized when they still explain a valuable qualification or career progression.",
+    "intro": "Keep older jobs when they show a required skill or explain a promotion. Learn which roles to shorten and how to list earlier experience.",
     "sections": [
       [
         "Avoid a rigid year cutoff",
@@ -291,11 +299,15 @@
   },
   {
     "slug": "resume-references",
-    "title": "References on a resume: when and how to provide them",
+    "title": "Should You Put References on a Resume? Free Template",
     "category": "Resume advice",
     "read": "4 min read",
-    "intro": "Follow the employer instructions. When references are requested separately, prepare a separate reference sheet instead of using resume space for contact details that are not needed at the first review.",
+    "intro": "Usually, leave references off your resume unless the employer asks for them there. Use this separate reference sheet template when contacts are requested.",
     "sections": [
+      [
+        "Reference sheet template and filled example",
+        "Copy these lines into a separate document. Repeat the reference entry for each person who has agreed to be contacted.\n\n[Your name] | [Your email] | [Target role]\n[Reference name] | [Job title] | [Organization]\n[Preferred email or phone] | [Relationship and dates]\n\nFictional example\nJordan Taylor | jordan@example.com | Student nurse\nAlex Rivera | Clinical instructor | Example College\nalex@example.com | Supervised my medical-surgical rotation in spring 2025.\n\nTo ask an instructor, try “Would you be comfortable serving as a reference for my student nurse application? I can send the posting and a short reminder of our rotation. Which contact details would you like me to share?”"
+      ],
       [
         "Ask permission before listing someone",
         "Confirm that each person is willing to serve as a reference, verify their current title and preferred contact details, and explain the type of role you are pursuing. Do not publish a reference phone number or email on a public resume example or portfolio. Choose people who can discuss relevant work rather than only someone with an impressive title."
@@ -313,7 +325,7 @@
         "A line saying References available on request often adds less than a concrete project or achievement. If the posting explicitly asks for references in the resume, follow that instruction. Otherwise, keep the main document focused on your qualifications and prepare the reference sheet for the appropriate stage."
       ]
     ],
-    "updated": "2026-09-21"
+    "updated": "2026-12-23"
   },
   {
     "slug": "resume-certifications",

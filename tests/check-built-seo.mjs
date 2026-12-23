@@ -45,5 +45,37 @@ for(const role of roles){
  assert(docs.get(`/templates/${role.slug}/`).querySelector(`img[src="/templates/roles/${role.slug}.jpg"]`),role.slug);
 }
 assert(![...docs.keys()].some(path=>path.startsWith('/examples/')));
+// The sitemap must contain every public page exactly once and no editor URLs.
+const indexed = [...docs].filter(([, doc]) =>
+  !doc.querySelector('meta[name=robots]').getAttribute('content').includes('noindex')
+).map(([path]) => 'https://resumv.com' + path);
+assert.deepEqual(sitemap.querySelectorAll('loc').map(loc => loc.textContent).sort(), indexed.sort());
+const headers = readFileSync(join(root, '_headers'), 'utf8').replaceAll('\r', '');
+for (const route of ['builder', 'cv', 'documents', 'cover-letter']) {
+  const path = '/' + route + '/';
+  const doc = docs.get(path);
+  assert(doc.querySelector('meta[name=robots]').getAttribute('content').includes('noindex'), path);
+  assert(!doc.querySelector('script[src*="googletagmanager.com"]'), path);
+  assert(headers.includes(path + '*\n  X-Robots-Tag: noindex'), path);
+}
+const redirects = readFileSync(join(root, '_redirects'), 'utf8').split(/\r?\n/);
+for (const {slug} of roles) {
+  const target = '/templates/' + slug + '/';
+  for (const suffix of ['', '/']) {
+    assert(redirects.includes('/examples/' + slug + suffix + ' ' + target + ' 301'), slug);
+  }
+  const doc = docs.get(target);
+  const image = doc.querySelector('meta[property="og:image"]').getAttribute('content');
+  assert.equal(image, 'https://resumv.com/templates/roles/' + slug + '.jpg');
+}
+for (const [path, doc] of docs) {
+  if (!doc.querySelector('nav[aria-label=Breadcrumb]')) continue;
+  const list = doc.querySelectorAll('script[type="application/ld+json"]')
+    .map(script => JSON.parse(script.textContent))
+    .find(data => data['@type'] === 'BreadcrumbList');
+  assert.equal(list.itemListElement.at(-1).item, 'https://resumv.com' + path);
+}
+assert(readFileSync(join(root, 'downloads/nursing-student-template.txt'), 'utf8')
+  .includes('SUPERVISED CLINICAL ROTATIONS'));
 console.log(`Passed: ${pages.length} HTML pages, ${sitemap.querySelectorAll('loc').length} sitemap URLs, ${mapped.length} keyword targets, ${roles.length} TXT downloads.`);
 
